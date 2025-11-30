@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --cor-fundo-principal: #0a0a0a;
+  --cor-fundo-card: #141414;
+  --cor-texto-principal: #ffffff;
+  --cor-texto-secundario: #a0a0a0;
+  --cor-destaque-azul: #0077ff;
+  --cor-destaque-neon: #00e5ff;
+  --cor-mensagem-final: #ff6b6b;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--cor-fundo-principal); 
+  color: var(--cor-texto-principal);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 30px;
+  background-color: var(--cor-fundo-card);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+header h1 {
+  font-size: 3em; 
+  margin-bottom: 5px;
+  color: var(--cor-destaque-azul);
+  text-shadow: 0 0 10px rgba(0, 119, 255, 0.5);
+  font-weight: 800;
+}
+
+header h2 {
+  color: var(--cor-texto-secundario);
+  font-size: 1.2em;
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.contador {
+  margin: 50px 0;
+}
+
+.tempo-unidades {
+  display: flex;
+  justify-content: center;
+  gap: 25px; 
+  flex-wrap: wrap;
+}
+
+.unidade {
+  background-color: #1f1f1f;
+  padding: 20px 30px; 
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  min-width: 110px;
+  transition: all 0.3s ease;
+  border-left: 3px solid var(--cor-destaque-azul);
+}
+
+.unidade:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 119, 255, 0.2);
+}
+
+.unidade .numero {
+  display: block;
+  font-size: 4em; 
+  font-weight: 700;
+  color: var(--cor-destaque-neon);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4); 
+  line-height: 1.1;
+}
+
+.unidade .label {
+  display: block;
+  font-size: 1em;
+  color: var(--cor-texto-secundario);
+  margin-top: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mensagem-final {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--cor-mensagem-final); 
+  padding: 30px;
+  border: 3px solid var(--cor-mensagem-final);
+  border-radius: 10px;
+  background-color: rgba(255, 107, 107, 0.05); 
+  animation: pulse 1.5s infinite;
+  text-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+.imagem-bloco {
+    margin: 40px 0;
+}
+
+.imagem-formatura {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--cor-destaque-azul);
+}
+
+.meta-bloco {
+    margin: 40px 0 50px;
+    padding: 25px;
+    background-color: #1f1f1f;
+    border-radius: 8px;
+    text-align: left;
+    border-left: 5px solid var(--cor-destaque-azul);
+}
+
+.meta-bloco h3 {
+    color: var(--cor-destaque-azul);
+    margin-top: 0;
+    font-size: 1.6em;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.meta-bloco p {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: var(--cor-texto-secundario);
+}
+
+footer {
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--cor-texto-secundario);
+    font-size: 0.8em;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2em;
+  }
+  
+  .tempo-unidades {
+    gap: 15px;
+  }
+
+  .unidade {
+    flex-basis: 45%; 
+    padding: 15px 20px;
+  }
+
+  .unidade .numero {
+    font-size: 3em;
+  }
+  
+  .mensagem-final {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8em;
+  }
+
+  .tempo-unidades {
+    flex-direction: column; 
+    align-items: center;
+  }
+
+  .unidade {
+    width: 90%; 
+    max-width: 300px;
+  }
+
+  .unidade .numero {
+    font-size: 2.5em;
+  }
+  
+  .meta-bloco {
+      padding: 20px;
+  }
+
+  .meta-bloco p {
+    font-size: 1em;
+  }
+}
